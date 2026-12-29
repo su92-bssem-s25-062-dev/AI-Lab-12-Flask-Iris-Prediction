@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iris Species Prediction</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #101827;
+            color: #f8fafc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            background: #1e293b;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #67e8f9;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            background: #0f172a;
+            color: white;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #0891b2;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0e7490;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 16px;
+            border-radius: 8px;
+            background: #064e3b;
+            text-align: center;
+            color: #bbf7d0;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 14px;
+            border-radius: 8px;
+            background: #7f1d1d;
+            color: #fecaca;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            color: #94a3b8;
+            margin-top: 25px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Iris Species Prediction</h1>
+
+        <p class="subtitle">
+            Enter flower measurements to predict its species.
+        </p>
+
+        <form method="POST">
+
+            <div class="field">
+                <label>Sepal Length (cm)</label>
+                <input type="number" step="any" name="sepal_length"
+                       min="0" required placeholder="Example: 5.1">
+            </div>
+
+            <div class="field">
+                <label>Sepal Width (cm)</label>
+                <input type="number" step="any" name="sepal_width"
+                       min="0" required placeholder="Example: 3.5">
+            </div>
+
+            <div class="field">
+                <label>Petal Length (cm)</label>
+                <input type="number" step="any" name="petal_length"
+                       min="0" required placeholder="Example: 1.4">
+            </div>
+
+            <div class="field">
+                <label>Petal Width (cm)</label>
+                <input type="number" step="any" name="petal_width"
+                       min="0" required placeholder="Example: 0.2">
+            </div>
+
+            <button type="submit">Predict Species</button>
+
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <h2>Prediction Result</h2>
+            <h3>{{ prediction }}</h3>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <footer>Powered by Decision Tree Classifier</footer>
+
+    </div>
+</body>
+</html>
